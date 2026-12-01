@@ -4,12 +4,12 @@
    firebase-app-compat, firebase-firestore-compat, @emailjs/browser */
 (function () {
   const firebaseConfig = {
-    apiKey: "AIzaSyDloikLXiO9e41l94j31YeOkmWyjCmh86A",
-    authDomain: "derun-f2665.firebaseapp.com",
-    projectId: "derun-f2665",
-    storageBucket: "derun-f2665.firebasestorage.app",
-    messagingSenderId: "797689033847",
-    appId: "1:797689033847:web:47e478df891450bedc0272"
+    apiKey: "AIzaSyDLeBa52W4H0nI8aLIjvAEu0Oacck_jUtg",
+    authDomain: "dl-launch.firebaseapp.com",
+    projectId: "dl-launch",
+    storageBucket: "dl-launch.firebasestorage.app",
+    messagingSenderId: "370969994119",
+    appId: "1:370969994119:web:7745151b9be80b74846922"
   };
   const EMAILJS = { service: 'service_qovph9i', template: 'template_1gwktxy', publicKey: 'wuXZsGHjcpgvlQqE0' };
 
