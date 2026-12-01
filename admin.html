@@ -238,7 +238,21 @@
   async function login() {
     $('loginError').style.display = 'none'; $('loginBtn').disabled = true;
     try { await DB.signIn($('email').value.trim(), $('password').value); }
-    catch (e) { showErr($('loginError'), DB.connected ? 'Login failed. Check your email and password.' : 'No database is connected yet.'); }
+    catch (e) {
+      console.error(e);
+      const code = (e && e.code) || '';
+      const why = {
+        'auth/invalid-credential': 'Wrong email or password, or this account has not been created in Firebase Authentication.',
+        'auth/wrong-password': 'Wrong password.',
+        'auth/user-not-found': 'No Firebase Authentication user exists for this email.',
+        'auth/operation-not-allowed': 'Email/Password sign-in is not enabled in Firebase Authentication.',
+        'auth/unauthorized-domain': 'This website address is not in Firebase Authorized domains.',
+        'auth/too-many-requests': 'Too many attempts. Wait a few minutes or reset the password.',
+        'auth/network-request-failed': 'Network problem. Check your connection.',
+        'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'The Firebase API key is blocked or invalid.'
+      }[code];
+      showErr($('loginError'), 'Login failed' + (code ? ' (' + code + ')' : '') + '. ' + (why || 'Check your email and password.'));
+    }
     $('loginBtn').disabled = false;
   }
   $('loginBtn').onclick = login;
